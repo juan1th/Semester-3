@@ -99,7 +99,7 @@ The test was done according to the military standard \textbf{AECTP-500 Edition E
 \section{Laboratory setup}
 
 The following setup was created to perform the EMC measurements:
-\reportfigure[0.6\textwidth]{Images/DUT\_setup}{The general setup used to perform the EMC testing.}{fig:lincan}
+\reportfigure[0.6\textwidth]{Images/DUT\_setup.png}{The general setup used to perform the EMC testing.}{fig:lincan}
 
 \subsection{Setup devices}
 
@@ -134,76 +134,104 @@ Below is the final part of this setup, two EuT, which help with supplying power 
 
 The measured emissions are presented below in four frequency bands. The plots compare the measured maximum or average result with the \textbf{AECTP-500 NRE02} limit and, where applicable, with the 10~dB relaxed limit. Measurements taken with open and closed chamber conditions are shown separately.
 
-\subsection{Measurements from 10~kHz to 30~MHz}
+\subsection{Rod antenna measurements}
 
 The first measurements cover the frequency range from 10~kHz to 30~MHz using the vertical test configuration. Figure~\ref{fig:low-linear} shows the linear representation, while Figures~\ref{fig:low-fft} and \ref{fig:low-ferrite} show the FFT maximum-hold results with and without additional ferrite attenuation.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/10kHz-30MHz V linear.png}{Vertical low-frequency radiated-emission measurement in linear representation.}{fig:low-linear}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/10kHz-30MHz V FFT 10x maxHold.png}{Vertical low-frequency FFT maximum-hold measurement with 10-fold averaging.}{fig:low-fft}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/10kHz-30MHz V FFT 10x maxHold 4x Ferrite.png}{Vertical low-frequency FFT maximum-hold measurement with an additional ferrite configuration.}{fig:low-ferrite}
+\reportfigure[0.75\textwidth]{Images/magna\_day2/10kHz-30MHz V linear.png}{Vertical low-frequency radiated-emission measurement in linear representation.}{fig:low-linear}
+\reportfigure[0.75\textwidth]{Images/magna\_day2/10kHz-30MHz V FFT 10x maxHold.png}{Vertical low-frequency FFT maximum-hold measurement with 10-fold averaging.}{fig:low-fft}
+\reportfigure[0.82\textwidth]{Images/magna\_day2/10kHz-30MHz V FFT 10x maxHold 4x Ferrite.png}{Vertical low-frequency FFT maximum-hold measurement with an additional ferrite configuration.}{fig:low-ferrite}
 
 \newpage
 The chamber comparison at 10~kHz to 30~MHz is shown in Figures~\ref{fig:low-closed-off}, \ref{fig:low-closed-on}, and \ref{fig:low-open}. The closed-chamber measurement was repeated with the external supply switched off and on to identify any effect of the supply connection.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/_closed chamber 10kHz-30MHz external supply OFF.png}{Closed-chamber measurement from 10~kHz to 30~MHz with the external supply switched off.}{fig:low-closed-off}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/_closed chamber 10kHz-30MHz external supply ON.png}{Closed-chamber measurement from 10~kHz to 30~MHz with the external supply switched on.}{fig:low-closed-on}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/_open chamber 10kHz-30MHz.png}{Open-chamber measurement from 10~kHz to 30~MHz.}{fig:low-open}
+\reportfigure[0.82\textwidth]{Images/magna\_day2/_closed chamber 10kHz-30MHz external supply OFF.png}{Closed-chamber measurement from 10~kHz to 30~MHz with the external supply switched off.}{fig:low-closed-off}
+\reportfigure[0.82\textwidth]{Images/magna\_day2/_closed chamber 10kHz-30MHz external supply ON.png}{Closed-chamber measurement from 10~kHz to 30~MHz with the external supply switched on.}{fig:low-closed-on}
+\FloatBarrier
+One can notice how the chamber being open subjects the measurement to radio frequency waves originating from external environments, which is why the closed-chamber measurement is preferred for EMC testing.
+\reportfigure[0.82\textwidth]{Images/magna\_day2/_open chamber 10kHz-30MHz.png}{Open-chamber measurement from 10~kHz to 30~MHz.}{fig:low-open}
 
 \newpage
-\subsection{Measurements from 30~MHz to 200~MHz}
+\subsection{Biconical antenna measurements}
 
 The medium-low frequency band was measured in both horizontal and vertical antenna orientations. Figures~\ref{fig:mid-v-linear} and \ref{fig:mid-v-fft} show the vertical measurements, while Figures~\ref{fig:mid-h-linear} and \ref{fig:mid-h-fft} show the corresponding horizontal measurements.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz V linear.png}{Vertical radiated-emission measurement from 30~MHz to 200~MHz in linear representation.}{fig:mid-v-linear}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz V 10xFFT maxHold.png}{Vertical FFT maximum-hold measurement from 30~MHz to 200~MHz.}{fig:mid-v-fft}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz H linear.png}{Horizontal radiated-emission measurement from 30~MHz to 200~MHz in linear representation.}{fig:mid-h-linear}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz H 10xFFT maxHold.png}{Horizontal FFT maximum-hold measurement from 30~MHz to 200~MHz.}{fig:mid-h-fft}
+\reportfigure[0.82\textwidth]{Images/magna\_day2/30MHz-200MHz V linear.png}{Vertical radiated-emission measurement from 30~MHz to 200~MHz in linear representation.}{fig:mid-v-linear}
+\reportfigure[0.82\textwidth]{Images/magna\_day2/30MHz-200MHz V 10xFFT maxHold.png}{Vertical FFT maximum-hold measurement from 30~MHz to 200~MHz.}{fig:mid-v-fft}
+\reportfigure[0.9\textwidth]{Images/magna\_day2/30MHz-200MHz H linear.png}{Horizontal radiated-emission measurement from 30~MHz to 200~MHz in linear representation.}{fig:mid-h-linear}
+\reportfigure[0.9\textwidth]{Images/magna\_day2/30MHz-200MHz H 10xFFT maxHold.png}{Horizontal FFT maximum-hold measurement from 30~MHz to 200~MHz.}{fig:mid-h-fft}
 
 \newpage
 Figures~\ref{fig:mid-closed} and \ref{fig:mid-open} compare the closed- and open-chamber results for this frequency range.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 30MHz-200MHz.png}{Closed-chamber measurement from 30~MHz to 200~MHz.}{fig:mid-closed}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 30MHz-200MHz.png}{Open-chamber measurement from 30~MHz to 200~MHz.}{fig:mid-open}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/\_closed chamber 30MHz-200MHz.png}{Closed-chamber measurement from 30~MHz to 200~MHz.}{fig:mid-closed}
+In the following figure \ref{fig:mid-open}, it can be observed that the frequency range between 90 and 100~MHz is affected by external radio frequency waves such as the common radio broadcasts.
+\reportfigure[0.85\textwidth]{Images/magna\_day2/\_open chamber 30MHz-200MHz.png}{Open-chamber measurement from 30~MHz to 200~MHz.}{fig:mid-open}
 
+\FloatBarrier
 \newpage
-\subsection{Measurements from 200~MHz to 1~GHz}
+\subsection{Large double ridge horn antenna measurements}
 
 This band was evaluated with horizontal and vertical antenna orientations using linear and FFT maximum-hold representations. The horizontal measurements were also compared with and without a ferrite configuration, as shown in Figures~\ref{fig:high-h-fft} and \ref{fig:high-h-ferrite}.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz H linear.png}{Horizontal radiated-emission measurement from 200~MHz to 1~GHz in linear representation.}{fig:high-h-linear}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz H 5xFFT maxHold.png}{Horizontal FFT maximum-hold measurement from 200~MHz to 1~GMHz.}{fig:high-h-fft}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz H 5xFFT maxHold 7x Ferrite.png}{Horizontal FFT maximum-hold measurement with an additional ferrite configuration.}{fig:high-h-ferrite}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz V 5xFFT maxHold.png}{Vertical FFT maximum-hold measurement from 200~MHz to 1~GMHz.}{fig:high-v-fft}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz V linear.png}{Vertical radiated-emission measurement from 200~MHz to 1~GMHz in linear representation.}{fig:high-v-linear}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/200MHz-1000MHz H linear.png}{Horizontal emission measurement from 200~MHz to 1~GHz in linear polarity.}{fig:high-h-linear}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/200MHz-1000MHz H 5xFFT maxHold.png}{Horizontal FFT maximum-hold measurement from 200~MHz to 1~GHz.}{fig:high-h-fft}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/200MHz-1000MHz H 5xFFT maxHold 7x Ferrite.png}{Horizontal FFT maximum-hold measurement with 7 additional ferrites.}{fig:high-h-ferrite}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/200MHz-1000MHz V 5xFFT maxHold.png}{Vertical FFT maximum-hold measurement from 200~MHz to 1~GHz.}{fig:high-v-fft}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/200MHz-1000MHz V linear.png}{Vertical emission measurement from 200~MHz to 1~GHz in linear measurement.}{fig:high-v-linear}
 
 \newpage
-Figures~\ref{fig:high-closed} and \ref{fig:high-open} provide the chamber comparison for the 200~MHz to 1~GMHz band.
+Figures~\ref{fig:high-closed} and \ref{fig:high-open} provide the chamber comparison for the 200~MHz to 1~GHz band.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 200MHz-1000MHz.png}{Closed-chamber measurement from 200~MHz to 1~GMHz.}{fig:high-closed}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 200MHz-1000MHz.png}{Open-chamber measurement from 200~MHz to 1~GMHz.}{fig:high-open}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/\_closed chamber 200MHz-1000MHz.png}{Closed-chamber measurement from 200~MHz to 1~GHz.}{fig:high-closed}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/\_open chamber 200MHz-1000MHz.png}{Open-chamber measurement from 200~MHz to 1~GHz.}{fig:high-open}
 
 \newpage
-\subsection{Measurements from 1~GMHz to 6~GMHz}
+\subsection{Regular horn antenna measurements}
 
 The highest measured frequency range was recorded with horizontal and vertical orientations. Figures~\ref{fig:vhf-v-linear} and \ref{fig:vhf-v-fft} show the vertical results, and Figures~\ref{fig:vhf-h-linear} and \ref{fig:vhf-h-fft} show the horizontal results.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz V linear.png}{Vertical radiated-emission measurement from 1~GMHz to 6~GMHz in linear representation.}{fig:vhf-v-linear}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz V 1xFFT.png}{Vertical FFT measurement from 1~GMHz to 6~GMHz.}{fig:vhf-v-fft}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz-H-linear.png}{Horizontal radiated-emission measurement from 1~GMHz to 6~GMHz in linear representation.}{fig:vhf-h-linear}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz H 1xFFT.png}{Horizontal FFT measurement from 1~GMHz to 6~GMHz.}{fig:vhf-h-fft}
+\reportfigure[0.85\textwidth]{Images/magna\_day2/1000MHz-6000MHz V linear.png}{Vertical radiated-emission measurement from 1~GHz to 6~GHz in linear representation.}{fig:vhf-v-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz V 1xFFT.png}{Vertical FFT measurement from 1~GHz to 6~GHz.}{fig:vhf-v-fft}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz-H-linear.png}{Horizontal radiated-emission measurement from 1~GHz to 6~GHz in linear representation.}{fig:vhf-h-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz H 1xFFT.png}{Horizontal FFT measurement from 1~GHz to 6~GHz.}{fig:vhf-h-fft}
 
-\newpage
-Figures~\ref{fig:vhf-closed} and \ref{fig:vhf-open} compare the closed- and open-chamber results for the 1~GMHz to 6~GMHz band.
+Figures~\ref{fig:vhf-closed} and \ref{fig:vhf-open} compare the closed- and open-chamber results for the 1~GHz to 6~GHz band.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 1000MHz-6000MHz.png}{Closed-chamber measurement from 1~GMHz to 6~GMHz.}{fig:vhf-closed}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 1000MHz-6000MHz.png}{Open-chamber measurement from 1~GMHz to 6~GMHz.}{fig:vhf-open}
-\newpage
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 1000MHz-6000MHz.png}{Closed-chamber measurement from 1~GHz to 6~GHz.}{fig:vhf-closed}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 1000MHz-6000MHz.png}{Open-chamber measurement from 1~GHz to 6~GHz.}{fig:vhf-open}
+\section{Answers to questions}
+Following are the answers to the questions asked as preparation to the laboratory session:
+\begin{itemize}
+	\item What is the frequency range in this measurement?
+	As mentioned in Category 501, Clause 3.30, the frequency range is from 10 kHz to 18 GHz.
+	\item Which antennas are needed for each frequency range?
+	As mentioned again in Category 501, Clause 3.30, the following are needed:
+	\begin{itemize}
+		\item 10 kHz to 30 MHz: 104 cm Rod antenna
+		\item 30 MHz to 200 MHz: Biconical antenna
+		\item 200 MHz to 1 GHz: Large Double Ridge Horn
+		\item 1 GHz to 18 GHz: Small Horn/Horn
+	\end{itemize}
+	\item What height should the table where the DUT is position on have?
+	Category 501, Clause 3.6.5 mentions the height of the table to be between 80cm and 90cm.
+	In the experiment, the height of the table was 80cm.
+	\item In which height should the antennas be placed?
+	Category 501, Clause 3.30 / Figure NRE02-5 specifies placing the center of the antenna 120 cm above the chamber floor.
+	\item How far away should the antenna be positioned from the DUT?
+	Category 501, Figures 501-3 \& 501-4 specify the distance between the EUT and its 2 m front cable as to be placed 10 cm behind the front edge of the table.\
+	\item Which antenna should be placed where?
+	Category 501, Clause 3.30 mentions clearly the placement of the antennas in the chamber, as follows:
+	\begin{itemize}
+		\item Rod \& Biconical (< 200 MHz) $\rightarrow$ P2: At lower frequencies, the 2 m interconnecting cable acts as the main antenna. NRE02 states that if the test setup is 3m wide, a single measurement at the center (P2) covers the whole setup (P1 and P3 are only used if the setup exceeds 3 m).
+		\item Double Ridge Horn (200 MHz to 1 GHz) $\rightarrow$ P3: NRE02 requires the antenna's beamwidth to cover the entire DUT enclosure plus the first 35 cm of cables, which puts it in front of the DUT (P3).
+		\item Horn (1 GHz to 18 GHz) $\rightarrow$ P3: At high frequencies, radiation escapes mainly through DUT housing seams/apertures and the first 7 cm of cables, so the horn is aimed directly at the DUT (P3).
+	\end{itemize}
+\end{itemize}
 \section{Observations and learning}
 
-The main learning outcome was seeing how the same ECU activity can be examined at different levels. The alive counter was first a field in a decoded CAN frame, then a repeating waveform in a time plot, and finally part of a broader workflow for monitoring whether status messages continued to update. The potentiometer exercise added a physical input to this process: a control movement could be compared with its reported signal value.
-
-Creating the panel also showed the value of a clear test interface. A display, meter, and slider make a small demonstration easier to operate and explain. They do not replace the trace or the electrical measurement; instead, the panel provides a convenient view while the trace and oscilloscope support closer analysis.
-
+The main learning outcome was understanding the impact of EMI originating from various sources, and the methods for mitigating it such as configuration, ferrite placement, and shielding. The measurements also highlighted the importance of chamber conditions, as open chambers are susceptible to external RF interference, which can skew results vastly. 
+The use of different antennas for various frequency ranges was also a key takeaway, as each antenna type has its own characteristics and applications.
 
 \listoffigures
 
