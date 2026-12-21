@@ -1,0 +1,210 @@
+ \documentclass[12pt,a4paper]{article}
+
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{tikz}
+\usepackage{placeins}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!45!black,
+    urlcolor=blue!45!black,
+    pdftitle={Field Visit Report: Magna Production and Engineering Plant},
+    pdfauthor={Juanith Mathew Thomas}
+}
+
+\graphicspath{{Images/}{Images/Camera/}{Images/Oscilloscope screenshots/}}
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}
+\setlist[itemize]{leftmargin=1.5em,itemsep=0.25em,topsep=0.25em}
+\setlist[enumerate]{leftmargin=1.8em,itemsep=0.35em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{Automotive Testing}
+\fancyhead[R]{Magna field visit 2}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\newcommand{\reportfigure}[4][0.94\textwidth]{%
+    \begin{figure}[htbp]
+        \centering
+        \includegraphics[width=#1,height=0.58\textheight,keepaspectratio]{#2}
+        \caption{#3}
+        \label{#4}
+    \end{figure}
+}
+
+\begin{document}
+\begin{titlepage}
+	\begin{figure}[h]
+		\raggedleft
+		\includegraphics[height=7em]{Images/fh-logo.pdf}
+	\end{figure}
+	
+	\vspace*{5cm}
+	\begin{center}
+		\Huge{\textbf{Automotive Testing}}\\
+		\vspace{6pt}
+		\Large{Laboratory report 2: EMC analysis}\\
+		\vspace{6pt}
+		\Large{WS2026}\\
+		\vspace{6pt}
+	\end{center}
+	
+	\vspace*{\fill}
+	\noindent\large{Juanith Mathew Thomas \\STE25\\ \today}
+\end{titlepage}
+
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+
+\section{Introduction}
+
+The task included a practical example of EMC (Electromagnetic Compatibility) testing using multiple different antennas:
+\begin{itemize}
+	\item Rod antenna;
+	\item Biconical antenna;
+	\item Double ridge horn antenna;
+	\item Horn antenna.
+\end{itemize}
+The technical work took place inside an RF chamber where the setup to test and inspect was also created and placed, the experiment employed closed and open instances of this chamber to detect the RF readings inside, proprietary Magna software was used to inspect the Fourier curves and compare them to the highest acceptable values.
+
+\subsection{Objectives}
+
+Performing a measurement of Radiated Emissions (RE) can be done by achieving the following:
+\begin{itemize}
+    \item Prepare a test setup: based on a specific standard, the test setup for performing the measurement
+    must be arranged;
+    \item Perform a measurement: performing the measurement with special EMC equipment, finding failures in the test setup, analyzing the test results;
+\end{itemize}
+The test was done according to the military standard \textbf{AECTP-500 Edition E}.
+
+\section{Laboratory setup}
+
+The following setup was created to perform the EMC measurements:
+\reportfigure[0.6\textwidth]{Images/DUT\_setup}{The general setup used to perform the EMC testing.}{fig:lincan}
+
+\subsection{Setup devices}
+
+Below is the first antenna type, the rod antenna, which is used predominantly for frequency ranges of 10kHz to 30MHz:
+\reportfigure[1\textwidth]{Images/Camera/rod\_ant.jpeg}{The rod antenna used for measuring lower frequency EMC for interference patterns.}{fig:rod}
+
+\newpage
+\FloatBarrier
+
+Below is the second antenna type, the biconical antenna which is used predominantly for frequency ranges of 30MHz to 200MHz:
+\reportfigure[1\textwidth]{bic\_ant.jpeg}{The biconical antenna used for measuring medium-low frequencies for EMC interference patterns.}{fig:bicon}
+
+\newpage
+\FloatBarrier
+
+Below is the third antenna type, the large double ridge horn antenna, which is used predominantly for frequency ranges of 200MHz to 1GHz:
+\reportfigure[0.80\textwidth]{Images/Camera/large\_horn\_ant.jpeg}{The large double ridge horn antenna used for measuring medium-high frequency for EMC interference patterns.}{fig:lhorn}
+
+Below is the fourth antenna type, the regular horn antenna, which is used predominantly for frequency ranges of 1GHz to 18GHz:
+\reportfigure[0.80\textwidth]{small\_horn\_ant.jpeg}{The small horn antenna used for measuring very high frequency EMC for interference patterns.}{fig:shorn}
+
+\newpage
+Below is the DUT used for this exercise, it is a cooling fan used in older Daimler models, this particular actuator is capable of producing significant amounts of Electromagnetic noise:
+\reportfigure[0.85\textwidth]{Images/Camera/dut.jpeg}{The DUT in this case is a cooling fan.}{fig:dut}
+
+Below is the final part of this setup, two EuT, which help with supplying power to the setup and grounding it as well:
+\reportfigure[0.85\textwidth]{eut.jpeg}{The EuT used to facilitate power to the entire system.}{fig:eut}
+
+\vspace{2mm}The readings were taken using a SMB connector cable connected to the antennas and screenshots of the reading curves was analyzed. 
+\newpage
+\section{Results}
+
+The measured emissions are presented below in four frequency bands. The plots compare the measured maximum or average result with the \textbf{AECTP-500 NRE02} limit and, where applicable, with the 10~dB relaxed limit. Measurements taken with open and closed chamber conditions are shown separately.
+
+\subsection{Measurements from 10~kHz to 30~MHz}
+
+The first measurements cover the frequency range from 10~kHz to 30~MHz using the vertical test configuration. Figure~\ref{fig:low-linear} shows the linear representation, while Figures~\ref{fig:low-fft} and \ref{fig:low-ferrite} show the FFT maximum-hold results with and without additional ferrite attenuation.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/10kHz-30MHz V linear.png}{Vertical low-frequency radiated-emission measurement in linear representation.}{fig:low-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/10kHz-30MHz V FFT 10x maxHold.png}{Vertical low-frequency FFT maximum-hold measurement with 10-fold averaging.}{fig:low-fft}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/10kHz-30MHz V FFT 10x maxHold 4x Ferrite.png}{Vertical low-frequency FFT maximum-hold measurement with an additional ferrite configuration.}{fig:low-ferrite}
+
+\newpage
+The chamber comparison at 10~kHz to 30~MHz is shown in Figures~\ref{fig:low-closed-off}, \ref{fig:low-closed-on}, and \ref{fig:low-open}. The closed-chamber measurement was repeated with the external supply switched off and on to identify any effect of the supply connection.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/_closed chamber 10kHz-30MHz external supply OFF.png}{Closed-chamber measurement from 10~kHz to 30~MHz with the external supply switched off.}{fig:low-closed-off}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/_closed chamber 10kHz-30MHz external supply ON.png}{Closed-chamber measurement from 10~kHz to 30~MHz with the external supply switched on.}{fig:low-closed-on}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/_open chamber 10kHz-30MHz.png}{Open-chamber measurement from 10~kHz to 30~MHz.}{fig:low-open}
+
+\newpage
+\subsection{Measurements from 30~MHz to 200~MHz}
+
+The medium-low frequency band was measured in both horizontal and vertical antenna orientations. Figures~\ref{fig:mid-v-linear} and \ref{fig:mid-v-fft} show the vertical measurements, while Figures~\ref{fig:mid-h-linear} and \ref{fig:mid-h-fft} show the corresponding horizontal measurements.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz V linear.png}{Vertical radiated-emission measurement from 30~MHz to 200~MHz in linear representation.}{fig:mid-v-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz V 10xFFT maxHold.png}{Vertical FFT maximum-hold measurement from 30~MHz to 200~MHz.}{fig:mid-v-fft}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz H linear.png}{Horizontal radiated-emission measurement from 30~MHz to 200~MHz in linear representation.}{fig:mid-h-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/30MHz-200MHz H 10xFFT maxHold.png}{Horizontal FFT maximum-hold measurement from 30~MHz to 200~MHz.}{fig:mid-h-fft}
+
+\newpage
+Figures~\ref{fig:mid-closed} and \ref{fig:mid-open} compare the closed- and open-chamber results for this frequency range.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 30MHz-200MHz.png}{Closed-chamber measurement from 30~MHz to 200~MHz.}{fig:mid-closed}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 30MHz-200MHz.png}{Open-chamber measurement from 30~MHz to 200~MHz.}{fig:mid-open}
+
+\newpage
+\subsection{Measurements from 200~MHz to 1~GHz}
+
+This band was evaluated with horizontal and vertical antenna orientations using linear and FFT maximum-hold representations. The horizontal measurements were also compared with and without a ferrite configuration, as shown in Figures~\ref{fig:high-h-fft} and \ref{fig:high-h-ferrite}.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz H linear.png}{Horizontal radiated-emission measurement from 200~MHz to 1~GHz in linear representation.}{fig:high-h-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz H 5xFFT maxHold.png}{Horizontal FFT maximum-hold measurement from 200~MHz to 1~GMHz.}{fig:high-h-fft}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz H 5xFFT maxHold 7x Ferrite.png}{Horizontal FFT maximum-hold measurement with an additional ferrite configuration.}{fig:high-h-ferrite}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz V 5xFFT maxHold.png}{Vertical FFT maximum-hold measurement from 200~MHz to 1~GMHz.}{fig:high-v-fft}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/200MHz-1000MHz V linear.png}{Vertical radiated-emission measurement from 200~MHz to 1~GMHz in linear representation.}{fig:high-v-linear}
+
+\newpage
+Figures~\ref{fig:high-closed} and \ref{fig:high-open} provide the chamber comparison for the 200~MHz to 1~GMHz band.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 200MHz-1000MHz.png}{Closed-chamber measurement from 200~MHz to 1~GMHz.}{fig:high-closed}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 200MHz-1000MHz.png}{Open-chamber measurement from 200~MHz to 1~GMHz.}{fig:high-open}
+
+\newpage
+\subsection{Measurements from 1~GMHz to 6~GMHz}
+
+The highest measured frequency range was recorded with horizontal and vertical orientations. Figures~\ref{fig:vhf-v-linear} and \ref{fig:vhf-v-fft} show the vertical results, and Figures~\ref{fig:vhf-h-linear} and \ref{fig:vhf-h-fft} show the horizontal results.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz V linear.png}{Vertical radiated-emission measurement from 1~GMHz to 6~GMHz in linear representation.}{fig:vhf-v-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz V 1xFFT.png}{Vertical FFT measurement from 1~GMHz to 6~GMHz.}{fig:vhf-v-fft}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz-H-linear.png}{Horizontal radiated-emission measurement from 1~GMHz to 6~GMHz in linear representation.}{fig:vhf-h-linear}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz H 1xFFT.png}{Horizontal FFT measurement from 1~GMHz to 6~GMHz.}{fig:vhf-h-fft}
+
+\newpage
+Figures~\ref{fig:vhf-closed} and \ref{fig:vhf-open} compare the closed- and open-chamber results for the 1~GMHz to 6~GMHz band.
+
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 1000MHz-6000MHz.png}{Closed-chamber measurement from 1~GMHz to 6~GMHz.}{fig:vhf-closed}
+\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 1000MHz-6000MHz.png}{Open-chamber measurement from 1~GMHz to 6~GMHz.}{fig:vhf-open}
+\newpage
+\section{Observations and learning}
+
+The main learning outcome was seeing how the same ECU activity can be examined at different levels. The alive counter was first a field in a decoded CAN frame, then a repeating waveform in a time plot, and finally part of a broader workflow for monitoring whether status messages continued to update. The potentiometer exercise added a physical input to this process: a control movement could be compared with its reported signal value.
+
+Creating the panel also showed the value of a clear test interface. A display, meter, and slider make a small demonstration easier to operate and explain. They do not replace the trace or the electrical measurement; instead, the panel provides a convenient view while the trace and oscilloscope support closer analysis.
+
+
+\listoffigures
+
+\end{document}
