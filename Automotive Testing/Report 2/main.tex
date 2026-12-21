@@ -125,10 +125,10 @@ Below is the fourth antenna type, the regular horn antenna, which is used predom
 Below is the DUT used for this exercise, it is a cooling fan used in older Daimler models, this particular actuator is capable of producing significant amounts of Electromagnetic noise:
 \reportfigure[0.85\textwidth]{Images/Camera/dut.jpeg}{The DUT in this case is a cooling fan.}{fig:dut}
 
-Below is the final part of this setup, two EuT, which help with supplying power to the setup and grounding it as well:
-\reportfigure[0.85\textwidth]{eut.jpeg}{The EuT used to facilitate power to the entire system.}{fig:eut}
+Below is the final part of this setup, two Artificial Networks (ANs), which help with supplying power to the setup and grounding it as well:
+\reportfigure[0.85\textwidth]{eut.jpeg}{The ANs are used to facilitate power to the entire system.}{fig:eut}
 
-\vspace{2mm}The readings were taken using a SMB connector cable connected to the antennas and screenshots of the reading curves was analyzed. 
+\vspace{2mm}The readings were taken using an SMB connector cable connected to the antennas and screenshots of the reading curves were analyzed. 
 \newpage
 \section{Results}
 
@@ -190,23 +190,28 @@ Figures~\ref{fig:high-closed} and \ref{fig:high-open} provide the chamber compar
 \subsection{Regular horn antenna measurements}
 
 The highest measured frequency range was recorded with horizontal and vertical orientations. Figures~\ref{fig:vhf-v-linear} and \ref{fig:vhf-v-fft} show the vertical results, and Figures~\ref{fig:vhf-h-linear} and \ref{fig:vhf-h-fft} show the horizontal results.
-
+The sweep ends at 6GHz instead of 18GHz because the DUT does not emit any significant EMI beyond this frequency.
 \reportfigure[0.85\textwidth]{Images/magna\_day2/1000MHz-6000MHz V linear.png}{Vertical radiated-emission measurement from 1~GHz to 6~GHz in linear representation.}{fig:vhf-v-linear}
 \reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz V 1xFFT.png}{Vertical FFT measurement from 1~GHz to 6~GHz.}{fig:vhf-v-fft}
 \reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz-H-linear.png}{Horizontal radiated-emission measurement from 1~GHz to 6~GHz in linear representation.}{fig:vhf-h-linear}
 \reportfigure[0.90\textwidth]{Images/magna\_day2/1000MHz-6000MHz H 1xFFT.png}{Horizontal FFT measurement from 1~GHz to 6~GHz.}{fig:vhf-h-fft}
 
+\newpage
+\FloatBarrier
 Figures~\ref{fig:vhf-closed} and \ref{fig:vhf-open} compare the closed- and open-chamber results for the 1~GHz to 6~GHz band.
 
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_closed chamber 1000MHz-6000MHz.png}{Closed-chamber measurement from 1~GHz to 6~GHz.}{fig:vhf-closed}
-\reportfigure[0.90\textwidth]{Images/magna\_day2/\_open chamber 1000MHz-6000MHz.png}{Open-chamber measurement from 1~GHz to 6~GHz.}{fig:vhf-open}
+\FloatBarrier
+\reportfigure[0.82\textwidth]{Images/magna\_day2/\_closed chamber 1000MHz-6000MHz.png}{Closed-chamber measurement from 1~GHz to 6~GHz.}{fig:vhf-closed}
+\reportfigure[0.82\textwidth]{Images/magna\_day2/\_open chamber 1000MHz-6000MHz.png}{Open-chamber measurement from 1~GHz to 6~GHz.}{fig:vhf-open}
+
+\FloatBarrier
 \section{Answers to questions}
 Following are the answers to the questions asked as preparation to the laboratory session:
-\begin{itemize}
+\begin{enumerate}
 	\item What is the frequency range in this measurement?
-	As mentioned in Category 501, Clause 3.30, the frequency range is from 10 kHz to 18 GHz.
+	\\As mentioned in Category 501, the frequency range is from 10 kHz to 18 GHz.
 	\item Which antennas are needed for each frequency range?
-	As mentioned again in Category 501, Clause 3.30, the following are needed:
+	As mentioned again in Category 501, the following are needed:
 	\begin{itemize}
 		\item 10 kHz to 30 MHz: 104 cm Rod antenna
 		\item 30 MHz to 200 MHz: Biconical antenna
@@ -214,25 +219,27 @@ Following are the answers to the questions asked as preparation to the laborator
 		\item 1 GHz to 18 GHz: Small Horn/Horn
 	\end{itemize}
 	\item What height should the table where the DUT is position on have?
-	Category 501, Clause 3.6.5 mentions the height of the table to be between 80cm and 90cm.
+	\\Category 501, Clause 3.6.5 mentions the height of the table to be between 80cm and 90cm.
 	In the experiment, the height of the table was 80cm.
 	\item In which height should the antennas be placed?
-	Category 501, Clause 3.30 / Figure NRE02-5 specifies placing the center of the antenna 120 cm above the chamber floor.
+	\\Category 501, Figure NRE02-5 specifies placing the center of the antenna 120 cm above the chamber floor.
 	\item How far away should the antenna be positioned from the DUT?
-	Category 501, Figures 501-3 \& 501-4 specify the distance between the EUT and its 2 m front cable as to be placed 10 cm behind the front edge of the table.\
+	\\Category 501, Figures 501-3 \& 501-4 specify the distance between antenna and DUT to be 1 m\
 	\item Which antenna should be placed where?
-	Category 501, Clause 3.30 mentions clearly the placement of the antennas in the chamber, as follows:
+	\\Category 501, Clause 3.30 mentions clearly the placement of the antennas in the chamber, as follows:
 	\begin{itemize}
 		\item Rod \& Biconical (< 200 MHz) $\rightarrow$ P2: At lower frequencies, the 2 m interconnecting cable acts as the main antenna. NRE02 states that if the test setup is 3m wide, a single measurement at the center (P2) covers the whole setup (P1 and P3 are only used if the setup exceeds 3 m).
 		\item Double Ridge Horn (200 MHz to 1 GHz) $\rightarrow$ P3: NRE02 requires the antenna's beamwidth to cover the entire DUT enclosure plus the first 35 cm of cables, which puts it in front of the DUT (P3).
 		\item Horn (1 GHz to 18 GHz) $\rightarrow$ P3: At high frequencies, radiation escapes mainly through DUT housing seams/apertures and the first 7 cm of cables, so the horn is aimed directly at the DUT (P3).
 	\end{itemize}
-\end{itemize}
+\end{enumerate}
 \section{Observations and learning}
 
 The main learning outcome was understanding the impact of EMI originating from various sources, and the methods for mitigating it such as configuration, ferrite placement, and shielding. The measurements also highlighted the importance of chamber conditions, as open chambers are susceptible to external RF interference, which can skew results vastly. 
 The use of different antennas for various frequency ranges was also a key takeaway, as each antenna type has its own characteristics and applications.
 
+\textbf{Each plot that had a measurement point exceeding the limit was considered a failure, and the DUT would need to be redesigned or shielded to meet EMC standards.}
+\textbf{\\Adding 7 ferrites reduced the peak emission around 500-600 MHz by roughly ~10 dB}
 \listoffigures
 
 \end{document}
